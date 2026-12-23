@@ -1,0 +1,227 @@
+/* HikeIQ's look comes from Swiss trail signposts: one signal yellow, near-black type, white plates.
+   Yellow means "this way": the sign, the main button, the walk itself. Blue means "selected". */
+:root {
+  --sign: #ffcc00;
+  --sign-press: #f0bd00;
+  --ink: #14191b;
+  --ink-2: #3f494e;
+  --ink-3: #5c686d;
+  --on-sign: #4d3f00;
+  --ground: #e8eceb;
+  --panel: #ffffff;
+  --panel-2: #f3f5f5;
+  --line: #d5dbdb;
+  --line-strong: #97a3a6;
+  --blue: #0b57a4;
+  --blue-wash: #e4eef8;
+  --good: #1c6843;
+  --care: #7a5200;
+  --bad: #a5271c;
+
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 72px;
+
+  --r: 6px;
+  --bar: 64px;
+  --gut: clamp(16px, 4vw, 56px);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --face: 'Sofia Sans Variable', 'Segoe UI', system-ui, sans-serif;
+  --face-narrow: 'Sofia Sans Condensed Variable', 'Sofia Sans Variable', 'Arial Narrow', sans-serif;
+
+  color-scheme: light;
+  accent-color: var(--blue);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 1.0625rem/1.5 var(--face);
+  font-variant-numeric: tabular-nums;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--bar) + 16px);
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+}
+
+::selection {
+  background: var(--sign);
+  color: var(--ink);
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+fieldset,
+legend,
+table {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+h3 {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+strong,
+b {
+  font-weight: 700;
+}
+
+a {
+  color: var(--blue);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+table {
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th {
+  font-weight: inherit;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+svg {
+  flex: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.lead {
+  font-size: 1.25rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+  max-width: 36em;
+  text-wrap: pretty;
+}
+
+.note {
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+  max-width: 40em;
+  text-wrap: pretty;
+}
+
+.quiet {
+  font-weight: 400;
+  color: var(--ink-2);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: fixed;
+  z-index: 30;
+  top: 10px;
+  left: 10px;
+  padding: 10px 16px;
+  background: var(--ink);
+  color: #fff;
+  border-radius: var(--r);
+  transform: translateY(-80px);
+
+  &:focus {
+    transform: none;
+  }
+}
+
+.with-touch {
+  display: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .with-mouse {
+    display: none;
+  }
+
+  .with-touch {
+    display: inline;
+  }
+}
+
+.scroll-x {
+  overflow-x: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

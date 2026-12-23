@@ -1,9 +1,10 @@
+.DS_Store
+.venv/
 __pycache__/
-.pytest_cache/
-.cache/
 *.pyc
-*.csv
-!data/raw/*.csv
-outputs/
-!requirements.txt
-.cache/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+node_modules/
+web/dist/
+.vercel/

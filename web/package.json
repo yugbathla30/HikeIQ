@@ -1,0 +1,33 @@
+{
+  "name": "hikeiq-web",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/sofia-sans": "^5.3.1",
+    "@fontsource-variable/sofia-sans-condensed": "^5.3.1",
+    "@photostructure/tz-lookup": "^11.8.0",
+    "idb-keyval": "^6.3.0",
+    "lucide-react": "^1.95.0",
+    "maplibre-gl": "^6.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "wouter": "^3.13.0"
+  },
+  "devDependencies": {
+    "@types/geojson": "^7946.0.16",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}

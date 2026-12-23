@@ -1,0 +1,71 @@
+.card-print {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    background: #fff;
+    font-size: 11pt;
+  }
+
+  body:has(.card-print) #root > :not(.card-print) {
+    display: none;
+  }
+
+  .card-print {
+    display: grid;
+    gap: 4mm;
+
+    h1 {
+      padding-bottom: 2mm;
+      border-bottom: 1.2mm solid var(--sign);
+      font-size: 20pt;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+
+    svg {
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+
+    .legend i {
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+
+    .card-print__blank {
+      display: inline-block;
+      width: 40mm;
+      border-bottom: 0.2mm solid #888;
+    }
+
+    table {
+      width: 100%;
+    }
+
+    th,
+    td {
+      padding: 1.6mm 2mm;
+      border-bottom: 0.2mm solid #888;
+    }
+
+    th {
+      font-weight: 700;
+    }
+
+    td:last-child {
+      width: 26mm;
+      border-left: 0.2mm solid #888;
+    }
+
+    tr {
+      break-inside: avoid;
+    }
+  }
+}

@@ -1,6 +1,5 @@
-# Data Folder
+# Data
 
-Use this folder for route inputs and working datasets.
+`raw/` holds the source files of the example routes, and `input.csv`, a small list of places for trying `python -m hikeiq elevation`.
 
-- `raw/` is for source GPX and CSV files you want to keep around as inputs.
-- Generated exports should go under [outputs/](../outputs/) instead of the repository root.
+After changing a file here or the analysis itself, run `python -m hikeiq build-trails` to update `hikeiq/trail_data/`.
