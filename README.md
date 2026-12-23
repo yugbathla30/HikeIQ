@@ -2,7 +2,9 @@
 
 HikeIQ reads a GPX hiking route and works out how long it takes to walk, where the climbs and steep parts are, how demanding it is, and whether the walk ends before dark. It is a FastAPI service that does the terrain analysis and a React client that does the planning.
 
-![Start page with five example routes on a signpost](web/public/share.jpg)
+**Live app:** [hike-iq.vercel.app](https://hike-iq.vercel.app)
+
+[![Start page with five example routes on a signpost](web/public/share.jpg)](https://hike-iq.vercel.app)
 
 **Contents:** [Overview](#overview) · [Architecture](#system-architecture) · [Core logic](#core-logic-and-algorithms) · [Repository](#repository-structure) · [Stack](#tech-stack) · [Data, API and CLI](#data-model-api-and-cli) · [Decisions](#engineering-decisions-and-trade-offs) · [Setup](#setup-configuration-and-usage) · [Deployment](#deployment) · [Debugging and extending](#debugging-and-extending) · [Testing](#testing-and-verification) · [Limitations](#known-limitations-and-future-work)
 
@@ -526,7 +528,7 @@ There is no `.env.example` because there are no secrets to configure, and the ap
 
 ## Deployment
 
-The service is one process that serves the API and `web/dist`.
+The service is one process that serves the API and `web/dist`. The live app at [hike-iq.vercel.app](https://hike-iq.vercel.app) runs on Vercel, which deploys every push to `main`.
 
 **Docker**
 
