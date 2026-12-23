@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "fastapi",
   "regions": ["fra1"],
-  "buildCommand": "npm --prefix web ci && npm --prefix web run build && rm -rf web/node_modules",
+  "buildCommand": "npm --prefix web ci && npm --prefix web run build && rm -rf web/node_modules && cp /usr/lib64/libexpat.so.1 hikeiq/",
   "functions": {
     "hikeiq/api.py": {
       "maxDuration": 60,

@@ -535,7 +535,7 @@ docker build -t hikeiq .
 docker run -p 8000:8000 hikeiq
 ```
 
-The first stage builds the client with Node 22. The second installs the Python dependencies on `python:3.13-slim` and copies the package and the built client.
+The first stage builds the client with Node 22. The second installs `libexpat` and the Python dependencies on `python:3.13-slim` and copies the package and the built client.
 
 **Render.** `render.yaml` defines a Docker web service on the free plan with `/api/health` as its health check. Create a Blueprint from the repository.
 
@@ -545,7 +545,7 @@ The first stage builds the client with Node 22. The second installs the Python d
 npx vercel@latest --prod
 ```
 
-`vercel.json` builds the client and packages `hikeiq.api:app` as one Python function in `fra1`, the same region as the elevation buckets, with a 60-second limit. The entry point is set under `[tool.vercel]` in `pyproject.toml`. The in-memory caches are per instance and start empty after a cold start.
+`vercel.json` builds the client and packages `hikeiq.api:app` as one Python function in `fra1`, the same region as the elevation buckets, with a 60-second limit. The entry point is set under `[tool.vercel]` in `pyproject.toml`. Rasterio's Linux wheels need `libexpat` from the system and Vercel's runtime image does not have it, so the build command copies it into the package and `hikeiq/__init__.py` loads it before rasterio. The in-memory caches are per instance and start empty after a cold start.
 
 ## Debugging and extending
 
@@ -553,6 +553,7 @@ npx vercel@latest --prod
 | --- | --- |
 | "The interface has not been built" (503) | `web/dist` is missing. Run `npm --prefix web ci && npm --prefix web run build` |
 | "The elevation service could not be reached" | Run `python -m hikeiq elevation data/raw/input.csv -o heights.csv`. If it fails too, check outbound HTTPS to the two S3 hosts |
+| `libexpat.so.1: cannot open shared object file` at start | The host has no `libexpat`, which rasterio needs. Install it (`libexpat1` on Debian, `expat` on Amazon Linux) |
 | Ascent differs from another app | Compare `--elevation file` with `--elevation model`, then look at `SMOOTH_M` and `NOISE_M` in `analysis.py` |
 | Wrong or missing climbs | Inspect `python -m hikeiq analyse FILE --json`, then `_climbs` and `_split_climb` |
 | A new map or API works in `npm run dev` but not from Python | The Content Security Policy in `api.py`. The Vite dev server does not send it |
